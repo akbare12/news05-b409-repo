@@ -52,12 +52,12 @@ def badge(x, y, num, col=RED):
     d.text((x + 12, y + 12), str(num), font=F(BOLD, 12), fill=(255, 255, 255), anchor="mm")
 
 # ---------- masthead ----------
-d.rectangle([0, 0, W, 100], fill=TEAL)
-d.rectangle([0, 100, W, 124], fill=RED)
-d.text((18, 12), "THE WORLD IN ONE DAY  •  GLOBAL NEWS SHEET", font=F(COND, 14), fill=GOLD)
-d.text((16, 36), "Saturday 5 December 2026", font=F(SERIF, 40), fill=CREAM)
-d.rounded_rectangle([756, 12, 1006, 88], 8, outline=GOLD, width=2)
-text(881, 18, "29 STORIES\n13 PICTURED\n7 KEY NUMBERS", F(BOLD, 16), CREAM, "ma", 4)
+d.rectangle([0, 0, W, 100], fill=(250, 246, 238))
+d.rectangle([0, 100, W, 124], fill=TEAL)
+d.text((18, 12), "THE WORLD IN ONE DAY  •  GLOBAL NEWS SHEET", font=F(COND, 14), fill=RED)
+d.text((16, 36), "Saturday 5 December 2026", font=F(SERIF, 40), fill=TEAL)
+d.rounded_rectangle([756, 12, 1006, 88], 8, outline=RED, width=2)
+text(881, 18, "29 STORIES\n13 PICTURED\n7 KEY NUMBERS", F(BOLD, 16), INK, "ma", 4)
 ticker = ("KYIV BARRAGE  •  GAMBIA VOTES WITH MARBLES  •  FORT HOOD EXECUTION SET  •  "
           "F-16 DOWN NEAR HORMUZ  •  FUJIAN TUNNEL FIRE KILLS 26  •  BITCOIN BELOW $50K")
 d.text((14, 105), ticker, font=F(COND, 14), fill=(255, 255, 255))
@@ -70,9 +70,9 @@ KPIS = [("1.15M", "Gambia voters"), ("123", "drones over Kyiv"),
 kw = W / 7
 for i, (big, small) in enumerate(KPIS):
     x = i * kw
-    d.rectangle([x + 3, 130, x + kw - 3, 172], fill=(255, 252, 245), outline=LINE)
-    d.text((x + kw / 2, 133), big, font=F(BOLD, 20), fill=TEAL2, anchor="ma")
-    text(x + kw / 2, 155, small, F(SANS, 10), MUT, "ma", 0)
+    d.rectangle([x + 3, 130, x + kw - 3, 172], fill=TEAL2, outline=TEAL)
+    d.text((x + kw / 2, 133), big, font=F(BOLD, 20), fill=GOLD, anchor="ma")
+    text(x + kw / 2, 155, small, F(SANS, 10), CREAM, "ma", 0)
 
 # ---------- flat scene painter ----------
 def sky(x, y, w, h, top, bot):
@@ -304,10 +304,10 @@ for i, (num, kind, kick, head, body, st) in enumerate(CARDS):
 
 # ---------- world map with numbered pins ----------
 mx, my, mw, mh = 8, 658, 428, 322
-d.rounded_rectangle([mx, my, mx + mw, my + mh], 8, fill=(214, 232, 236), outline=LINE)
+d.rounded_rectangle([mx, my, mx + mw, my + mh], 8, fill=(18, 58, 66), outline=TEAL)
 d.text((mx + 10, my + 7), "WHERE IT HAPPENED — pins match story numbers",
-       font=F(COND, 13), fill=TEAL)
-LAND = (168, 196, 150); LAND2 = (196, 205, 160)
+       font=F(COND, 13), fill=GOLD)
+LAND = (206, 188, 138); LAND2 = (172, 202, 168)
 # rough continent blobs in map-local coordinates
 def blob(pts, col=LAND):
     d.polygon([(mx + px, my + 24 + (py - 24) * 1.34) for px, py in pts], fill=col)
@@ -323,9 +323,9 @@ blob([(254, 52), (330, 38), (392, 56), (398, 92), (356, 108), (330, 132),
 blob([(316, 128), (344, 122), (352, 146), (330, 158), (314, 146)], LAND2)  # SE Asia
 blob([(356, 168), (398, 162), (408, 192), (378, 208), (354, 192)])       # Australia
 for gx in range(40, mw, 40):
-    d.line([mx + gx, my + 26, mx + gx, my + mh - 8], fill=(190, 214, 220))
+    d.line([mx + gx, my + 26, mx + gx, my + mh - 8], fill=(42, 92, 102))
 for gy in range(50, mh, 40):
-    d.line([mx + 8, my + gy, mx + mw - 8, my + gy], fill=(190, 214, 220))
+    d.line([mx + 8, my + gy, mx + mw - 8, my + gy], fill=(42, 92, 102))
 PINS = {1: (204, 116), 2: (266, 100), 3: (82, 92), 4: (292, 104), 5: (240, 62),
         6: (356, 104), 7: (310, 98), 8: (150, 60), 9: (254, 78), 10: (274, 120),
         11: (296, 122), 12: (268, 52), 13: (228, 80)}
@@ -336,7 +336,7 @@ for num, (px, py) in PINS.items():
     d.text((mx + px, my + py), str(num), font=F(BOLD, 10),
            fill=(255, 255, 255), anchor="mm")
 d.text((mx + 10, my + mh - 20), "8 = markets (global)   •   4/11 = Hormuz–Fujairah",
-       font=F(SANS, 10), fill=MUT)
+       font=F(SANS, 10), fill=(190, 215, 218))
 
 # ---------- date check + legend beside map ----------
 dx, dy, dw = 444, 658, 248
@@ -365,9 +365,9 @@ d.text((dx + 10, yy + 2), "Numbers match map pins + ALSO.", font=F(SANS, 11), fi
 
 # ---------- ALSO column (stories 14-29) ----------
 ax, ay, aw, ah = 700, 180, 316, 800
-d.rounded_rectangle([ax, ay, ax + aw, ay + ah], 8, fill=TEAL)
-d.text((ax + 14, ay + 10), "ALSO TODAY", font=F(SERIF, 24), fill=GOLD)
-d.text((ax + aw - 14, ay + 16), "14–29", font=F(BOLD, 15), fill=CREAM, anchor="ra")
+d.rounded_rectangle([ax, ay, ax + aw, ay + ah], 8, fill=(243, 226, 190), outline=GOLD, width=2)
+d.text((ax + 14, ay + 10), "ALSO TODAY", font=F(SERIF, 24), fill=TEAL)
+d.text((ax + aw - 14, ay + 16), "14–29", font=F(BOLD, 15), fill=RED, anchor="ra")
 ALSO = [
     (14, "Marbles decide the vote", "7 candidates chase Barrow's third term.", "CONFIRMED"),
     (15, "Farasan pier hit", "Strike reported off Saudi coast.", "REPORTED"),
@@ -388,14 +388,14 @@ ALSO = [
 ]
 yy = ay + 52
 for num, head, sub, st in ALSO:
-    d.ellipse([ax + 12, yy, ax + 34, yy + 22], fill=GOLD)
-    d.text((ax + 23, yy + 11), str(num), font=F(BOLD, 11), fill=TEAL, anchor="mm")
-    d.text((ax + 42, yy - 1), head, font=F(BOLD, 13), fill=CREAM)
-    d.text((ax + 42, yy + 16), sub, font=F(SANS, 11), fill=(190, 210, 212))
+    d.ellipse([ax + 12, yy, ax + 34, yy + 22], fill=TEAL)
+    d.text((ax + 23, yy + 11), str(num), font=F(BOLD, 11), fill=CREAM, anchor="mm")
+    d.text((ax + 42, yy - 1), head, font=F(BOLD, 13), fill=INK)
+    d.text((ax + 42, yy + 16), sub, font=F(SANS, 11), fill=(90, 82, 66))
     pill(ax + aw - 76, yy + 2, st)
     yy += 46
     if num != 29:
-        d.line([ax + 42, yy - 4, ax + aw - 12, yy - 4], fill=(40, 80, 90))
+        d.line([ax + 42, yy - 4, ax + aw - 12, yy - 4], fill=(214, 192, 150))
 
 # ---------- footer ----------
 d.rectangle([0, 988, W, H], fill=TEAL)
